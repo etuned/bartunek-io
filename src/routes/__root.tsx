@@ -21,6 +21,10 @@ import { BLUESKY_URL, GITHUB_URL, LINKEDIN_URL } from '#/const';
 import appCss from '../styles/root.css?url';
 
 export const Route = createRootRoute({
+	headers: () => ({
+		'Cache-Control':
+			'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
+	}),
 	head: () => ({
 		meta: [
 			{
